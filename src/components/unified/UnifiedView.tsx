@@ -221,9 +221,20 @@ export default function UnifiedView({ chartResult }: { chartResult: ChartResult 
       <button
         onClick={() => {
           const name = chartResult.input.name || "나";
+          const { input } = chartResult;
+          const birth = `${input.year}년 ${input.month}월 ${input.day}일생`;
           shareOrCopy(
             `${name}님의 운명의 초상 🔮`,
-            `🔮 ${name}님의 운명의 초상\n\n${summary.type}\n"${summary.headline}"`,
+            `🔮 혼천의 — ${name}님의 운명의 초상\n\n` +
+            `📅 ${birth}\n` +
+            `🏷️ ${summary.type}\n\n` +
+            `"${summary.headline}"\n\n` +
+            `💘 연애: ${summary.loveStyle}\n` +
+            `💰 재물: ${summary.moneyStyle}\n` +
+            `🎨 수호색: ${summary.luckyColor}\n` +
+            `🧭 수호방위: ${summary.luckyDirection}\n\n` +
+            `🔮 2026년 예언: ${summary.year2026}\n\n` +
+            `사주팔자 · 자미두수 · 점성술 3가지를 동시에 분석!\n나도 운명 확인하기 👇`,
             window.location.origin
           );
         }}

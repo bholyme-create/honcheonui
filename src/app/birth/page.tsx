@@ -71,13 +71,6 @@ export default function BirthPage() {
 
   return (
     <main className="relative flex-1 flex flex-col items-center justify-center px-5 py-10 min-h-dvh overflow-hidden">
-      {/* 자개 배경 */}
-      <div
-        className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-10"
-        style={{ backgroundImage: "url('/result-bg.png')" }}
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/90 via-black/80 to-black/90" />
-
       <JagaeDeco />
 
       <div className="relative w-full max-w-sm space-y-7">

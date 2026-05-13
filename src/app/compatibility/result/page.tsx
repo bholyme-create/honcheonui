@@ -168,12 +168,22 @@ export default function CompatibilityResultPage() {
         {/* 공유 버튼 */}
         <button
           onClick={() => {
-            const shareText = `💕 ${name1} × ${name2} 궁합: ${result.overallScore}점\n\n"${result.title}"\n${result.headline}`;
+            const p1 = data.person1;
+            const p2 = data.person2;
+            const topSections = result.sections.slice(0, 3).map(s => `${s.icon} ${s.title}: ${s.score}점`).join("\n");
+            const shareText = `💀 혼천의 — ${name1} × ${name2} 궁합 심판\n\n` +
+              `🏷️ "${result.title}"\n` +
+              `📊 종합 점수: ${result.overallScore}점 / 100점\n\n` +
+              `"${result.headline}"\n\n` +
+              `👤 ${name1}: ${p1.input.year}년 ${p1.input.month}월 ${p1.input.day}일 · ${p1.saju.ilgan}(${p1.saju.ilganOheng})\n` +
+              `👤 ${name2}: ${p2.input.year}년 ${p2.input.month}월 ${p2.input.day}일 · ${p2.saju.ilgan}(${p2.saju.ilganOheng})\n\n` +
+              `${topSections}\n\n` +
+              `사주 · 자미두수 · 점성술 3체계 교차 궁합!\n나도 궁합 확인하기 👇`;
             const url = `${window.location.origin}/compatibility`;
             if (navigator.share) {
-              navigator.share({ title: `${name1} × ${name2} 궁합`, text: shareText, url }).catch(() => {});
+              navigator.share({ title: `${name1} × ${name2} 궁합 심판`, text: shareText, url }).catch(() => {});
             } else {
-              navigator.clipboard.writeText(`${shareText}\n\n나도 궁합 보기 👉 ${url}`).then(() => {
+              navigator.clipboard.writeText(`${shareText}\n\n${url}`).then(() => {
                 alert("클립보드에 복사되었습니다! 카카오톡에 붙여넣기 하세요 💫");
               }).catch(() => {});
             }
