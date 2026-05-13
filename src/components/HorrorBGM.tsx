@@ -15,6 +15,7 @@ export default function HorrorBGM() {
     startedRef.current = true;
 
     const ctx = new AudioContext();
+    if (ctx.state === "suspended") ctx.resume();
     ctxRef.current = ctx;
 
     const master = ctx.createGain();
