@@ -127,10 +127,11 @@ function Section({ section, index }: { section: UnifiedSection; index: number })
 }
 
 function shareOrCopy(title: string, text: string, url: string) {
+  const fullText = `${text}\n\n${url}`;
   if (navigator.share) {
-    navigator.share({ title, text, url }).catch(() => {});
+    navigator.share({ title, text: fullText }).catch(() => {});
   } else {
-    navigator.clipboard.writeText(`${text}\n\n${url}`).then(() => {
+    navigator.clipboard.writeText(fullText).then(() => {
       alert("클립보드에 복사되었습니다! 카카오톡에 붙여넣기 하세요 💫");
     }).catch(() => {});
   }

@@ -180,10 +180,11 @@ export default function CompatibilityResultPage() {
               `${topSections}\n\n` +
               `사주 · 자미두수 · 점성술 3체계 교차 궁합!\n나도 궁합 확인하기 👇`;
             const url = `${window.location.origin}/compatibility`;
+            const fullText = `${shareText}\n\n${url}`;
             if (navigator.share) {
-              navigator.share({ title: `${name1} × ${name2} 궁합 심판`, text: shareText, url }).catch(() => {});
+              navigator.share({ title: `${name1} × ${name2} 궁합 심판`, text: fullText }).catch(() => {});
             } else {
-              navigator.clipboard.writeText(`${shareText}\n\n${url}`).then(() => {
+              navigator.clipboard.writeText(fullText).then(() => {
                 alert("클립보드에 복사되었습니다! 카카오톡에 붙여넣기 하세요 💫");
               }).catch(() => {});
             }
