@@ -178,8 +178,8 @@ export default function CompatibilityResultPage() {
               `👤 ${name1}: ${p1.input.year}년 ${p1.input.month}월 ${p1.input.day}일 · ${p1.saju.ilgan}(${p1.saju.ilganOheng})\n` +
               `👤 ${name2}: ${p2.input.year}년 ${p2.input.month}월 ${p2.input.day}일 · ${p2.saju.ilgan}(${p2.saju.ilganOheng})\n\n` +
               `${topSections}\n\n` +
-              `사주 · 자미두수 · 점성술 3체계 교차 궁합!\n나도 궁합 확인하기 👇`;
-            const url = `${window.location.origin}/compatibility`;
+              `사주 · 자미두수 · 점성술 3체계 교차 궁합!\n나도 확인하기 👇`;
+            const url = window.location.origin;
             const fullText = `${shareText}\n\n${url}`;
             if (navigator.share) {
               navigator.share({ title: `${name1} × ${name2} 궁합 심판`, text: fullText }).catch(() => {});
